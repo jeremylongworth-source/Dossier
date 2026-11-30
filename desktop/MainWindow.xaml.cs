@@ -12,7 +12,7 @@ public partial class MainWindow : Window
 {
     private void ShowHelp(object sender, ExecutedRoutedEventArgs e)
     {
-        if (new HelpWindow { Owner = this }.ShowDialog() != true) return;
+        if (new HelpWindow(Verifier.Text) { Owner = this }.ShowDialog() != true) return;
         if (operation is not null)
         {
             Announce("Wait for the current operation to finish before loading the example.");

@@ -8,12 +8,14 @@
     <DockPanel Margin="20">
         <WrapPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
             <Button Content="_Load example" Click="LoadExample" TabIndex="1"/>
-            <Button Content="Open online _guide" Click="OpenGuide" TabIndex="2"
+            <Button Content="Check _setup" Click="CheckSetup" TabIndex="2"/>
+            <Button Content="Open online _guide" Click="OpenGuide" TabIndex="3"
                     AutomationProperties.HelpText="Opens the Dossier wiki in your default web browser."/>
-            <Button Content="_Close" IsCancel="True" TabIndex="3"/>
+            <Button Content="_Close" IsCancel="True" TabIndex="4"/>
         </WrapPanel>
-        <TextBox x:Name="HelpError" DockPanel.Dock="Bottom" Visibility="Collapsed"
+        <TextBox x:Name="HelpMessage" DockPanel.Dock="Bottom" Visibility="Collapsed"
                  IsReadOnly="True" TextWrapping="Wrap" Margin="0,12,0,0"
+                 MaxHeight="85" VerticalScrollBarVisibility="Auto"
                  AutomationProperties.Name="Help message" AutomationProperties.LiveSetting="Polite"/>
         <Border Style="{StaticResource Card}">
             <ScrollViewer x:Name="HelpContent" VerticalScrollBarVisibility="Auto" Focusable="True" TabIndex="0"

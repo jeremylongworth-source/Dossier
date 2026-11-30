@@ -18,13 +18,13 @@ dotnet publish desktop/EvidencePack.Desktop.csproj -c Release --self-contained f
 Keep the files in the published folder together.
 
 Use **Help (F1)** for an offline quick start. Select **Load example** to open
-the bundled files from the desktop app. The
+the bundled files, or **Check setup** to check Python and the bundled engine. The
 [Dossier wiki](https://github.com/jeremylongworth-source/Dossier/wiki) covers
 additional workflows and command-line examples.
 
 ## Try the included example
 
-Set `EVIDENCEPACK_BAGIT_SCRIPT` to the full path of a local BagIt verifier, or use **Pick verifier script** in the app. The verifier is supplied separately.
+Set `EVIDENCEPACK_BAGIT_SCRIPT` to the full path of a local BagIt verifier, or use **Pick verifier script** in the app. Use **bagit.py** from the extracted source ZIP. [BagIt 1.9.0 release](https://github.com/LibraryOfCongress/bagit-python/releases/tag/v1.9.0)
 
 1. In **Create bag**, choose **Open draft** and select [the sample draft](examples/spec.json). Keep [the sample CSV](examples/input.csv) beside it.
 2. Enter a new bag folder and choose **Create**.
