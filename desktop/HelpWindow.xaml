@@ -7,11 +7,13 @@
         FocusManager.FocusedElement="{Binding ElementName=HelpContent}">
     <DockPanel Margin="20">
         <WrapPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
-            <Button Content="_Load example" Click="LoadExample" TabIndex="1"/>
-            <Button Content="Check _setup" Click="CheckSetup" TabIndex="2"/>
-            <Button Content="Open online _guide" Click="OpenGuide" TabIndex="3"
+            <Button x:Name="LoadExampleButton" Content="_Load example" Click="LoadExample" TabIndex="1"/>
+            <Button x:Name="CheckSetupButton" Content="Check _setup" Click="CheckSetup" TabIndex="2"/>
+            <Button x:Name="ChoosePythonButton" Content="Choose _Python…" Click="ChoosePython" TabIndex="3"/>
+            <Button x:Name="UseDefaultPythonButton" Content="Use _default Python" Click="UseDefaultPython" TabIndex="4"/>
+            <Button Content="Open online _guide" Click="OpenGuide" TabIndex="5"
                     AutomationProperties.HelpText="Opens the Dossier wiki in your default web browser."/>
-            <Button Content="_Close" IsCancel="True" TabIndex="4"/>
+            <Button Content="_Close" IsCancel="True" TabIndex="6"/>
         </WrapPanel>
         <TextBox x:Name="HelpMessage" DockPanel.Dock="Bottom" Visibility="Collapsed"
                  IsReadOnly="True" TextWrapping="Wrap" Margin="0,12,0,0"
