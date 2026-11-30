@@ -1,0 +1,30 @@
+{
+  "version": "0.2.0",
+  "package_id": "00000000-0000-0000-0000-000000000064",
+  "export_id": "00000000-0000-0000-0000-000000000065",
+  "created_at": "2026-11-28T12:00:00Z",
+  "items": [
+    {
+      "id": "00000000-0000-0000-0000-000000000001",
+      "role": "original",
+      "source": "input.csv",
+      "original_filename": "input.csv",
+      "source_note": "Supplied by the operator",
+      "parents": []
+    }
+  ],
+  "requirements": {
+    "version": "0.2.0",
+    "template_id": "example",
+    "template_version": "1",
+    "requirements": [
+      {
+        "id": "r1",
+        "label": "Supply inventory evidence",
+        "importance": "required",
+        "status": "present",
+        "evidence_ids": ["00000000-0000-0000-0000-000000000001"]
+      }
+    ]
+  }
+}
