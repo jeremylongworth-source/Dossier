@@ -25,7 +25,7 @@
                     <TextBlock Text="Choose Create, then Review created bag and Verify. The sample should pass integrity checks, match the pin, and report complete requirements." TextWrapping="Wrap" Margin="0,0,0,16"/>
                     <TextBlock Text="Keyboard controls" FontWeight="SemiBold" Margin="0,0,0,8"
                                AutomationProperties.HeadingLevel="Level1"/>
-                    <TextBlock Text="Use Tab and Shift+Tab to move between controls. Use the arrow keys to move within a tab strip or list. Press Space to activate a focused button or toggle a checkbox. Press Esc to close this window."
+                    <TextBlock Text="Use Tab and Shift+Tab to move between controls. Use the arrow keys to move within a tab strip or list. Press Space to activate a focused button or toggle a checkbox. Press Esc to close Help. In the main window, press F6 to focus the latest status message."
                                TextWrapping="Wrap"/>
                 </StackPanel>
             </ScrollViewer>
