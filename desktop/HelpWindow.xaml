@@ -7,13 +7,14 @@
         FocusManager.FocusedElement="{Binding ElementName=HelpContent}">
     <DockPanel Margin="20">
         <WrapPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
-            <Button Content="Open online _guide" Click="OpenGuide" TabIndex="1"
+            <Button Content="_Load example" Click="LoadExample" TabIndex="1"/>
+            <Button Content="Open online _guide" Click="OpenGuide" TabIndex="2"
                     AutomationProperties.HelpText="Opens the Dossier wiki in your default web browser."/>
-            <Button Content="_Close" IsCancel="True" TabIndex="2"/>
+            <Button Content="_Close" IsCancel="True" TabIndex="3"/>
         </WrapPanel>
-        <TextBox x:Name="GuideError" DockPanel.Dock="Bottom" Visibility="Collapsed"
+        <TextBox x:Name="HelpError" DockPanel.Dock="Bottom" Visibility="Collapsed"
                  IsReadOnly="True" TextWrapping="Wrap" Margin="0,12,0,0"
-                 AutomationProperties.Name="Online guide address" AutomationProperties.LiveSetting="Polite"/>
+                 AutomationProperties.Name="Help message" AutomationProperties.LiveSetting="Polite"/>
         <Border Style="{StaticResource Card}">
             <ScrollViewer x:Name="HelpContent" VerticalScrollBarVisibility="Auto" Focusable="True" TabIndex="0"
                           AutomationProperties.Name="Dossier quick start"
@@ -21,7 +22,7 @@
                 <StackPanel>
                     <TextBlock Text="Try the included example" FontWeight="SemiBold" Margin="0,0,0,8"
                                AutomationProperties.HeadingLevel="Level1"/>
-                    <TextBlock Text="In Create bag, open examples/spec.json and choose a new destination. Set the BagIt verifier script before creating the bag." TextWrapping="Wrap" Margin="0,0,0,8"/>
+                    <TextBlock Text="Load the example draft, then choose a new bag folder in Create bag. Set the BagIt verifier script before creating the bag." TextWrapping="Wrap" Margin="0,0,0,8"/>
                     <TextBlock Text="Choose Create, then Review created bag and Verify. The sample should pass integrity checks, match the pin, and report complete requirements." TextWrapping="Wrap" Margin="0,0,0,16"/>
                     <TextBlock Text="Keyboard controls" FontWeight="SemiBold" Margin="0,0,0,8"
                                AutomationProperties.HeadingLevel="Level1"/>

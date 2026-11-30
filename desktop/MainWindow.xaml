@@ -63,7 +63,7 @@
                         </StackPanel>
                     </ScrollViewer>
                 </TabItem>
-                <TabItem Header="Crea_te bag">
+                <TabItem x:Name="CreateBagTab" Header="Crea_te bag">
                     <Grid Margin="18">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="5*"/>

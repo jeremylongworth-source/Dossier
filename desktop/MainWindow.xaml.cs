@@ -10,8 +10,18 @@ namespace EvidencePack.Desktop;
 
 public partial class MainWindow : Window
 {
-    private void ShowHelp(object sender, ExecutedRoutedEventArgs e) =>
-        new HelpWindow { Owner = this }.ShowDialog();
+    private void ShowHelp(object sender, ExecutedRoutedEventArgs e)
+    {
+        if (new HelpWindow { Owner = this }.ShowDialog() != true) return;
+        if (operation is not null)
+        {
+            Announce("Wait for the current operation to finish before loading the example.");
+            Status.Focus();
+            return;
+        }
+
+        LoadDraft(HelpWindow.ExamplePath);
+    }
 
     private void FocusStatusOnF6(object sender, KeyEventArgs e)
     {
@@ -97,15 +107,20 @@ public partial class MainWindow : Window
     private void OpenDraft(object sender, RoutedEventArgs e)
     {
         var picker = new OpenFileDialog { Title = "Open evidence package draft", Filter = "JSON files (*.json)|*.json" };
-        if (picker.ShowDialog(this) != true) return;
+        if (picker.ShowDialog(this) == true) LoadDraft(picker.FileName);
+    }
+
+    private void LoadDraft(string path)
+    {
         try
         {
-            var original = File.ReadAllText(picker.FileName);
-            var draft = CheckDraft(original, Path.GetDirectoryName(picker.FileName));
+            var original = File.ReadAllText(path);
+            var draft = CheckDraft(original, Path.GetDirectoryName(path));
             if (!CanDiscardDraft()) return;
             Specification.Text = savedDraft = draft;
             GapLabel.Clear();
             GapReason.Clear();
+            CreateBagTab.IsSelected = true;
             Specification.Focus();
             Announce(draft == original ? "Draft opened." : "Draft opened. Relative source paths were resolved from the draft folder.");
         }

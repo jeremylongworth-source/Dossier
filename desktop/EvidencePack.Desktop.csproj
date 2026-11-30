@@ -12,5 +12,7 @@
   <ItemGroup>
     <None Include="../evidencepack.py" Link="evidencepack.py" CopyToOutputDirectory="PreserveNewest"
           CopyToPublishDirectory="PreserveNewest"/>
+    <None Include="../examples/spec.json;../examples/input.csv" Link="examples/%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest"/>
   </ItemGroup>
 </Project>
