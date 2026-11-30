@@ -14,6 +14,8 @@
     <SolidColorBrush x:Key="OnAccent" Color="#FFFFFF"/>
     <SolidColorBrush x:Key="AccentHover" Color="#005850"/>
     <SolidColorBrush x:Key="AccentWash" Color="#E1F2F0"/>
+    <SolidColorBrush x:Key="SelectedTab" Color="#E1F2F0"/>
+    <SolidColorBrush x:Key="SelectedTabText" Color="#14283A"/>
     <SolidColorBrush x:Key="Focus" Color="#008A83"/>
 
     <DrawingImage x:Key="PMGateMark">
@@ -51,6 +53,8 @@
         <Style.Triggers>
             <Trigger Property="IsKeyboardFocusWithin" Value="True">
                 <Setter Property="BorderBrush" Value="{DynamicResource Focus}"/>
+                <Setter Property="BorderThickness" Value="3"/>
+                <Setter Property="Padding" Value="12,7"/>
             </Trigger>
         </Style.Triggers>
     </Style>
@@ -78,7 +82,9 @@
             <Setter.Value>
                 <ControlTemplate>
                     <Border BorderBrush="{DynamicResource Focus}" BorderThickness="2"
-                            CornerRadius="6" Margin="2" IsHitTestVisible="False"/>
+                            CornerRadius="6" Margin="2" IsHitTestVisible="False">
+                        <Border BorderBrush="{DynamicResource Surface}" BorderThickness="1" CornerRadius="4"/>
+                    </Border>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
@@ -147,6 +153,8 @@
         <Setter Property="VerticalContentAlignment" Value="Center"/>
         <Setter Property="CaretBrush" Value="{DynamicResource Ink}"/>
         <Setter Property="SelectionBrush" Value="{DynamicResource Accent}"/>
+        <Setter Property="SelectionTextBrush" Value="{DynamicResource OnAccent}"/>
+        <Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardFocus}"/>
         <Style.Triggers>
             <Trigger Property="IsKeyboardFocusWithin" Value="True">
                 <Setter Property="BorderBrush" Value="{DynamicResource Focus}"/>
@@ -197,9 +205,9 @@
                             <Setter TargetName="Tab" Property="Background" Value="{DynamicResource AccentWash}"/>
                         </Trigger>
                         <Trigger Property="IsSelected" Value="True">
-                            <Setter TargetName="Tab" Property="Background" Value="{DynamicResource AccentWash}"/>
+                            <Setter TargetName="Tab" Property="Background" Value="{DynamicResource SelectedTab}"/>
                             <Setter TargetName="Tab" Property="BorderBrush" Value="{DynamicResource Accent}"/>
-                            <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource SelectedTabText}"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

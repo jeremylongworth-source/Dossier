@@ -9,7 +9,7 @@ public partial class App : Application
 
     protected override void OnStartup(StartupEventArgs e)
     {
-        ApplySystemContrast();
+        ApplySystemContrast(SystemParameters.HighContrast);
         SystemParameters.StaticPropertyChanged += SystemParametersChanged;
         base.OnStartup(e);
     }
@@ -21,14 +21,14 @@ public partial class App : Application
     }
 
     private void SystemParametersChanged(object? sender, PropertyChangedEventArgs e) =>
-        _ = Dispatcher.InvokeAsync(ApplySystemContrast);
+        _ = Dispatcher.InvokeAsync(() => ApplySystemContrast(SystemParameters.HighContrast));
 
-    private void ApplySystemContrast()
+    private void ApplySystemContrast(bool enabled)
     {
         if (highContrastPalette is not null)
             Resources.MergedDictionaries.Remove(highContrastPalette);
         highContrastPalette = null;
-        if (!SystemParameters.HighContrast) return;
+        if (!enabled) return;
 
         highContrastPalette = new ResourceDictionary
         {
@@ -45,8 +45,10 @@ public partial class App : Application
             ["Accent"] = SystemColors.HighlightBrush,
             ["AccentHover"] = SystemColors.HighlightBrush,
             ["AccentWash"] = SystemColors.WindowBrush,
+            ["SelectedTab"] = SystemColors.HighlightBrush,
+            ["SelectedTabText"] = SystemColors.HighlightTextBrush,
             ["OnAccent"] = SystemColors.HighlightTextBrush,
-            ["Focus"] = SystemColors.HotTrackBrush
+            ["Focus"] = SystemColors.WindowTextBrush
         };
         Resources.MergedDictionaries.Add(highContrastPalette);
     }
