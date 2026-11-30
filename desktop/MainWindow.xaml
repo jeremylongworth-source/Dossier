@@ -3,14 +3,22 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     Title="PMGate Dossier" Style="{StaticResource ProductWindow}"
     Width="1120" Height="780" MinWidth="820" MinHeight="620">
+    <Window.CommandBindings>
+        <CommandBinding Command="ApplicationCommands.Help" Executed="ShowHelp"/>
+    </Window.CommandBindings>
     <DockPanel>
         <Border DockPanel.Dock="Top" Style="{StaticResource HeaderBand}">
-            <StackPanel Orientation="Horizontal">
-                <Image Source="{StaticResource PMGateMark}" Width="32" Height="32" Margin="0,0,11,0"/>
-                <TextBlock Text="PMGate" Style="{StaticResource HeaderWordmark}"/>
-                <Border Width="1" Height="24" Margin="16,0" Background="{StaticResource InputLine}"/>
-                <TextBlock Text="Dossier" Style="{StaticResource HeaderProduct}"/>
-            </StackPanel>
+            <DockPanel>
+                <Button DockPanel.Dock="Right" Content="Help (F1)" Command="ApplicationCommands.Help"
+                        AutomationProperties.Name="Dossier Help" ToolTip="Open Dossier Help (F1)"
+                        Margin="0" VerticalAlignment="Center"/>
+                <StackPanel Orientation="Horizontal">
+                    <Image Source="{StaticResource PMGateMark}" Width="32" Height="32" Margin="0,0,11,0"/>
+                    <TextBlock Text="PMGate" Style="{StaticResource HeaderWordmark}"/>
+                    <Border Width="1" Height="24" Margin="16,0" Background="{StaticResource InputLine}"/>
+                    <TextBlock Text="Dossier" Style="{StaticResource HeaderProduct}"/>
+                </StackPanel>
+            </DockPanel>
         </Border>
         <DockPanel Margin="24,18,24,18">
             <Border DockPanel.Dock="Top" Style="{StaticResource Card}" Padding="16,10">

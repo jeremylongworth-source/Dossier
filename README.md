@@ -17,6 +17,10 @@ dotnet publish desktop/EvidencePack.Desktop.csproj -c Release --self-contained f
 
 Keep the files in the published folder together.
 
+Use **Help (F1)** in the desktop app for an offline quick start. The
+[Dossier wiki](https://github.com/jeremylongworth-source/Dossier/wiki) covers
+additional workflows and command-line examples.
+
 ## Try the included example
 
 Set `EVIDENCEPACK_BAGIT_SCRIPT` to the full path of a local BagIt verifier, or use **Pick verifier script** in the app. The verifier is supplied separately.
