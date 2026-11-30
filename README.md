@@ -1,42 +1,50 @@
 # PMGate Dossier
 
-Create, verify, and publish BagIt evidence packages from local files. Dossier reports integrity, the expected SHA-256 pin, and checklist completeness separately.
+Create, verify, and publish BagIt evidence packages from local files. Dossier reports payload integrity, the expected SHA-256 pin, and checklist completeness separately.
 
-## Windows desktop
+## Build and launch on Windows
 
-Build from the repository root with the .NET 10 SDK:
+Use the .NET 10 SDK to build. To run the desktop app, install the .NET 10
+Desktop Runtime and Python 3.11 or later. Set `EVIDENCEPACK_PYTHON` to the full path
+of the Python executable if it is outside your PATH.
+
+From the repository root, run:
 
 ```powershell
 dotnet publish desktop/EvidencePack.Desktop.csproj -c Release --self-contained false
 .\desktop\bin\Release\net10.0-windows\publish\EvidencePack.Desktop.exe
 ```
 
-Keep the published folder together. The target machine needs the .NET 10
-Desktop Runtime and Python 3.11 or later. Set `EVIDENCEPACK_PYTHON` if you need
-to select a specific Python executable.
+Keep the files in the published folder together.
 
-Set `EVIDENCEPACK_BAGIT_SCRIPT` to a local BagIt verifier script, or choose it in the desktop app. Open `examples/spec.json` in **Create bag**, enter a new destination, and choose **Create**. Choose **Review created bag** to load the bag and its original pin. After publishing, choose **Review published copy** to verify the copy.
+## Try the included example
 
-## Command line
+Set `EVIDENCEPACK_BAGIT_SCRIPT` to the full path of a local BagIt verifier, or use **Pick verifier script** in the app. The verifier is supplied separately.
+
+1. In **Create bag**, choose **Open draft** and select [the sample draft](examples/spec.json). Keep [the sample CSV](examples/input.csv) beside it.
+2. Enter a new bag folder and choose **Create**.
+3. Choose **Review created bag**, then **Verify**. The sample passes BagIt and profile checks, matches the original pin, and has complete requirements.
+4. To prepare a handoff, enter a new publication folder and choose **Publish**. Use **Review published copy** to switch verification to that copy.
+
+## Run from the command line
 
 ```powershell
-python -B evidencepack.py create examples/spec.json sample-bag --bagit-script $env:EVIDENCEPACK_BAGIT_SCRIPT
-python -B evidencepack.py inspect sample-bag
-python -B evidencepack.py verify sample-bag --bagit-script $env:EVIDENCEPACK_BAGIT_SCRIPT
+$env:EVIDENCEPACK_BAGIT_SCRIPT = Read-Host "Full path to bagit.py"
+$created = python -B evidencepack.py create examples/spec.json sample-bag --bagit-script $env:EVIDENCEPACK_BAGIT_SCRIPT | ConvertFrom-Json
+python -B evidencepack.py verify sample-bag --bagit-script $env:EVIDENCEPACK_BAGIT_SCRIPT --expected-tag-sha256 $created.tagmanifest_sha256
 ```
 
-The smoke test requires Windows and a local BagIt verifier. Keep expected pins supplied by the sender separately from the bag. A bag with missing required evidence can still pass integrity verification.
+When verifying a bag from someone else, obtain the expected pin separately from the bag. Integrity checks can pass even when the checklist has missing evidence.
 
-## Tests
+## Run the tests
 
-Run the tests that use synthetic inputs from a fresh checkout:
+Run on Windows with `EVIDENCEPACK_BAGIT_SCRIPT` set as above.
 
 ```powershell
 python -B -m unittest discover -s tests -p test_smoke.py -v
 ```
 
-The public repository includes synthetic examples. The optional archive
-parity checks require separately supplied research fixtures.
+The commands above use the included source or synthetic data. Archive-backed test fixtures are maintained separately.
 
 ## License
 
