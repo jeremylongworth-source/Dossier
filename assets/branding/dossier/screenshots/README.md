@@ -1,0 +1,3 @@
+# Dossier authentic screenshot review
+
+December 1, 2026. Native Windows screenshots from owner-supplied synthetic sample tests. Gray rectangles obscure local file paths only; verification outcomes are unchanged. The creation and published-copy captures precede the BagIt classification correction; the valid and tampered verification captures follow it. These are review candidates, not a new full acceptance run or proof of final binary release. Preserve original captures privately. Suggested README usage: 01, 02 and 03; 04 for integrity testing documentation. Public artwork rights and publication approval remain pending.

@@ -1,0 +1,116 @@
+[
+  {
+    "file": "01-create-evidence-package.png",
+    "description": "Before classification correction; sample creation succeeded.",
+    "source_sha256": "85b2f16c286974c27402c5440ff95cee96d35b6df1e7abf58f914cad6530235b",
+    "sha256": "08347d26f5f57e764cddfad5e0c71ac985800ceae9f6e50516206a94e883615c",
+    "redaction_rectangles": [
+      [
+        91,
+        283,
+        635,
+        316
+      ],
+      [
+        93,
+        559,
+        524,
+        596
+      ],
+      [
+        1127,
+        803,
+        1825,
+        833
+      ],
+      [
+        221,
+        1269,
+        665,
+        1298
+      ]
+    ],
+    "dimensions": [
+      1940,
+      1354
+    ]
+  },
+  {
+    "file": "02-verify-evidence-package.png",
+    "description": "After correction; valid sample verified successfully.",
+    "source_sha256": "2d6db61b25e05b60874d05311d06494850bebb5a8c0701f45871c65a8aa6c056",
+    "sha256": "68b5ec8134c5c3a8893a00067362069dca06ea80a813e4038fc66d656a5b9373",
+    "redaction_rectangles": [
+      [
+        91,
+        283,
+        635,
+        316
+      ],
+      [
+        99,
+        558,
+        652,
+        595
+      ]
+    ],
+    "dimensions": [
+      1940,
+      1354
+    ]
+  },
+  {
+    "file": "03-verify-published-copy.png",
+    "description": "Before classification correction; published copy verified successfully.",
+    "source_sha256": "3674056d5939684ca448901c3b2ec1c0480af4eeb35cfdc7ace0e084b27ddea4",
+    "sha256": "0e7be757915425bd171e75a3436215beae0ba97773a1784ea0097d787df4caba",
+    "redaction_rectangles": [
+      [
+        91,
+        283,
+        635,
+        316
+      ],
+      [
+        99,
+        558,
+        680,
+        595
+      ],
+      [
+        99,
+        787,
+        680,
+        825
+      ]
+    ],
+    "dimensions": [
+      1940,
+      1354
+    ]
+  },
+  {
+    "file": "04-detect-modified-evidence.png",
+    "description": "After correction; modified sample rejected, BagIt failed.",
+    "source_sha256": "ce8853eb95966d2ea2db0a5b4971f03f6cda3a830728a3bb08113f1fec7a0cb4",
+    "sha256": "e28bb83174c6b54a9f681031520a0f9228be66eec161d6c8a96cc42c94256c5c",
+    "redaction_rectangles": [
+      [
+        91,
+        283,
+        635,
+        316
+      ],
+      [
+        99,
+        558,
+        664,
+        595
+      ]
+    ],
+    "dimensions": [
+      1940,
+      1354
+    ]
+  }
+]
