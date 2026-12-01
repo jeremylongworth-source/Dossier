@@ -1,6 +1,44 @@
 # PMGate Dossier
 
+![PMGate Dossier. Evidence you can verify. Create, verify and publish local evidence packages.](assets/branding/dossier/promotion/dossier-readme-1280x320.png)
+
 Create, verify, and publish BagIt evidence packages from local files. Dossier reports payload integrity, the expected SHA-256 pin, and checklist completeness separately.
+
+## Application overview
+
+Dossier is an open-source desktop application for preparing
+reviewable evidence packages and verified local handoffs.
+
+**Windows | Python 3.11+ | .NET 10 | MIT License**
+
+![Dossier verifying a synthetic evidence package with successful integrity, pin, profile and requirements checks. Local paths redacted.](assets/branding/dossier/screenshots/02-verify-evidence-package.png)
+
+## Core capabilities
+
+- Create structured BagIt evidence packages from local files.
+- Verify payload integrity using SHA-256 checksums.
+- Compare the tag-manifest against an expected SHA-256 pin.
+- Assess evidence requirements and identify missing items.
+- Detect modified evidence and distinguish validation failures
+  from unavailable verification dependencies.
+- Publish and independently verify local evidence package copies.
+
+## Application workflow
+
+1. **Create:** Assemble files and evidence requirements.
+2. **Verify:** Review integrity, expected pin and completeness.
+3. **Publish:** Prepare a verified local evidence handoff.
+4. **Review:** Verify the published copy.
+
+### Application screenshots
+
+- [Create an evidence package](assets/branding/dossier/screenshots/01-create-evidence-package.png)
+- [Verify an evidence package](assets/branding/dossier/screenshots/02-verify-evidence-package.png)
+- [Review a published copy](assets/branding/dossier/screenshots/03-verify-published-copy.png)
+- [Detect modified evidence](assets/branding/dossier/screenshots/04-detect-modified-evidence.png)
+
+Integrity verification does not establish factual truth,
+source authenticity or legal admissibility.
 
 ## Run from a Windows ZIP
 

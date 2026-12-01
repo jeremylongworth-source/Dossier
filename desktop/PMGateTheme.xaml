@@ -28,13 +28,15 @@
         </DrawingImage.Drawing>
     </DrawingImage>
 
+    <BitmapImage x:Key="DossierMark" UriSource="pack://application:,,,/Assets/dossier-64.png"/>
+
     <Style TargetType="Window" x:Key="ProductWindow">
         <Setter Property="Background" Value="{DynamicResource Canvas}"/>
         <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
         <Setter Property="FontFamily" Value="Segoe UI"/>
         <Setter Property="FontSize" Value="14"/>
         <Setter Property="UseLayoutRounding" Value="True"/>
-        <Setter Property="Icon" Value="{StaticResource PMGateMark}"/>
+        <Setter Property="Icon" Value="pack://application:,,,/Assets/dossier.ico"/>
     </Style>
 
     <Style x:Key="Card" TargetType="Border">

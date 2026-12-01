@@ -1,0 +1,110 @@
+{
+  "identity_version": "1.0",
+  "concept": "A / Evidence Stack",
+  "source_identity_manifest_sha256": "04a360526b506a06f7e7629987ab4ba5cd9443c78ebab44da565c5071aaeecec",
+  "rights_status": "Owner concept approved; public asset rights and deployment approval pending",
+  "files": [
+    {
+      "path": "marks/dossier-symbol.svg",
+      "bytes": 407,
+      "sha256": "5fa6c6184220fcc0376a9c4cf630a89dd19b7cce17dc28ba9ba50dd994c1d899",
+      "repository_path": "assets/branding/dossier/marks/dossier-symbol.svg"
+    },
+    {
+      "path": "marks/dossier-mono-dark.svg",
+      "bytes": 308,
+      "sha256": "7c4a3e275c26841994773f546d96352dade3ae4e46fe2bf9a4f846ac18a7407c",
+      "repository_path": "assets/branding/dossier/marks/dossier-mono-dark.svg"
+    },
+    {
+      "path": "marks/dossier-mono-light.svg",
+      "bytes": 308,
+      "sha256": "40f2cf0e0310e4bab2b0494d9eb103e62ebad5cef99cac095adce81b43373acc",
+      "repository_path": "assets/branding/dossier/marks/dossier-mono-light.svg"
+    },
+    {
+      "path": "lockups/dossier-horizontal-dark.png",
+      "bytes": 19557,
+      "sha256": "38852af8cf97f80e1a4367431f16db0172a0fa1ef78d3fea04b71713a5ecde7b",
+      "repository_path": "assets/branding/dossier/lockups/dossier-horizontal-dark.png"
+    },
+    {
+      "path": "lockups/dossier-horizontal-dark.svg",
+      "bytes": 3604,
+      "sha256": "12a6676047f5ea817e27bf62d8550191613c36649a167f671c7eccf456f36317",
+      "repository_path": "assets/branding/dossier/lockups/dossier-horizontal-dark.svg"
+    },
+    {
+      "path": "lockups/dossier-horizontal-light.png",
+      "bytes": 20102,
+      "sha256": "6a4e4f06a3fe460f54b319533ea4fab582545adf6f2461ebf172d9812001e923",
+      "repository_path": "assets/branding/dossier/lockups/dossier-horizontal-light.png"
+    },
+    {
+      "path": "lockups/dossier-horizontal-light.svg",
+      "bytes": 3604,
+      "sha256": "f85af8f7f2dffa1ba1908187811a06340cdbc397041ecddd58c241fa3a6cc57e",
+      "repository_path": "assets/branding/dossier/lockups/dossier-horizontal-light.svg"
+    },
+    {
+      "path": "lockups/dossier-stacked-dark.png",
+      "bytes": 18801,
+      "sha256": "d9e827348927dc6b137c6ad24df283c38a719451292ec73187982409697b9057",
+      "repository_path": "assets/branding/dossier/lockups/dossier-stacked-dark.png"
+    },
+    {
+      "path": "lockups/dossier-stacked-dark.svg",
+      "bytes": 3601,
+      "sha256": "e363e48ddb73d6d01b46492874e87d9b2db3ded4488997bca45caea438ba5d68",
+      "repository_path": "assets/branding/dossier/lockups/dossier-stacked-dark.svg"
+    },
+    {
+      "path": "lockups/dossier-stacked-light.png",
+      "bytes": 19511,
+      "sha256": "019e699add489b70b870895a2cad6e9a76aa52c88cac10245f13b886eee804fb",
+      "repository_path": "assets/branding/dossier/lockups/dossier-stacked-light.png"
+    },
+    {
+      "path": "lockups/dossier-stacked-light.svg",
+      "bytes": 3601,
+      "sha256": "13166cf26c892f522f56d9c12ef703ba58049865da5fa613966d36e59b02072f",
+      "repository_path": "assets/branding/dossier/lockups/dossier-stacked-light.svg"
+    },
+    {
+      "path": "promotion/dossier-readme-1280x320.png",
+      "bytes": 51164,
+      "sha256": "c552daea43e1b34d9f054960e557067dc44e404ece91fb6cb1adc3b12c272e91",
+      "repository_path": "assets/branding/dossier/promotion/dossier-readme-1280x320.png"
+    },
+    {
+      "path": "promotion/dossier-readme-1280x320.svg",
+      "bytes": 30073,
+      "sha256": "6cf44f1b4ecec60a15acaf6a55d8e8cebbd52176adec70a1465a1f1ab027b47a",
+      "repository_path": "assets/branding/dossier/promotion/dossier-readme-1280x320.svg"
+    },
+    {
+      "path": "promotion/dossier-social-1280x640.png",
+      "bytes": 93421,
+      "sha256": "5356f0e78de126ab58a5e3be3407d37b0271ba28c8a225291bc825a38248c866",
+      "repository_path": "assets/branding/dossier/promotion/dossier-social-1280x640.png"
+    },
+    {
+      "path": "promotion/dossier-social-1280x640.svg",
+      "bytes": 50529,
+      "sha256": "4aa090bb2e93c6712a3ba5f16426dbf0dcf60b4ef7a6602a852a7993e460ba19",
+      "repository_path": "assets/branding/dossier/promotion/dossier-social-1280x640.svg"
+    },
+    {
+      "path": "icons/dossier.ico",
+      "bytes": 10103,
+      "sha256": "3dd3d406090c380f7e127f1aa64708b3a07a6d283a032fcae31546e618fb9909",
+      "repository_path": "desktop/Assets/dossier.ico"
+    },
+    {
+      "path": "icons/dossier-64.png",
+      "bytes": 1066,
+      "sha256": "27a77df396ddfd14adf4e754e5b9d1a1233211e9e9852c8a9c187c9a258014fe",
+      "repository_path": "desktop/Assets/dossier-64.png"
+    }
+  ]
+}

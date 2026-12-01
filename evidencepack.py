@@ -218,10 +218,16 @@ def verify(root, verifier, expected):
         if not verifier.is_file():
             raise FileNotFoundError("BagIt script is unavailable")
         run = subprocess.run([sys.executable, "-B", str(verifier), "--validate", str(root)],
-                             capture_output=True, timeout=60)
+                             capture_output=True, timeout=60,
+                             env={**os.environ, "PYTHONIOENCODING": "utf-8"})
+        invalid_marker = str(root).encode("utf-8") + b" is invalid: "
+        invalid_reported = any(
+            line.partition(b" - ERROR - ")[2].startswith(invalid_marker)
+            for line in run.stderr.splitlines()
+        )
         if run.returncode == 0:
             result["bagit"] = "passed"
-        elif run.returncode == 1 and b"Bag validation failed" in run.stderr:
+        elif run.returncode == 1 and invalid_reported:
             result["bagit"] = "failed"
         else:
             result["verifier_error"] = f"BagIt exited {run.returncode}"

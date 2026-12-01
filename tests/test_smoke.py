@@ -57,6 +57,41 @@ class SmokeTests(unittest.TestCase):
             self.assertEqual(source.read_bytes(), original)
 
             payload.write_bytes(b"changed after verification\n")
+
+            # Corrupted evidence must be distinguished from verifier failure.
+            tampered = subprocess.run(
+                [*command, "verify", str(bag),
+                 "--bagit-script", verifier,
+                 "--expected-tag-sha256", result["tagmanifest_sha256"]],
+                capture_output=True, timeout=70)
+            self.assertEqual(tampered.returncode, 2,
+                             tampered.stdout + tampered.stderr)
+            tampered_status = json.loads(tampered.stdout)
+            self.assertEqual(tampered_status["bagit"], "failed")
+            self.assertEqual(tampered_status["pin"], "match")
+            self.assertEqual(tampered_status["profile"], "invalid")
+
+            # Missing and crashing verifiers must remain unavailable.
+            crashing_verifier = root / "crashing_verifier.py"
+            crashing_verifier.write_text(
+                "raise RuntimeError('Bag validation failed')\n",
+                encoding="utf-8")
+
+            for unavailable in (
+                root / "missing_verifier.py",
+                crashing_verifier,
+            ):
+                with self.subTest(verifier=unavailable.name):
+                    failed = subprocess.run(
+                        [*command, "verify", str(bag),
+                         "--bagit-script", str(unavailable)],
+                        capture_output=True, timeout=70)
+                    self.assertEqual(failed.returncode, 3,
+                                     failed.stdout + failed.stderr)
+                    self.assertEqual(
+                        json.loads(failed.stdout)["bagit"],
+                        "unavailable")
+
             inspection = [*command, "inspect", str(bag)]
             inspected = subprocess.run(inspection, capture_output=True, timeout=15)
             self.assertEqual(inspected.returncode, 0, inspected.stdout + inspected.stderr)
