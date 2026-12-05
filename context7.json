@@ -1,0 +1,24 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "PMGate Dossier",
+  "description": "Windows desktop and Python tools for creating, verifying, and preparing local handoffs of BagIt evidence packages.",
+  "folders": [
+    "docs"
+  ],
+  "excludeFiles": [
+    "CHANGELOG.md",
+    "changelog.md",
+    "CHANGELOG.mdx",
+    "changelog.mdx",
+    "LICENSE.md",
+    "license.md",
+    "CODE_OF_CONDUCT.md",
+    "code_of_conduct.md",
+    "NEWS.md",
+    "publishing-checklist.md"
+  ],
+  "rules": [
+    "Report payload integrity, expected SHA-256 pin and checklist completeness as separate findings.",
+    "Obtain the expected pin independently when verifying someone else's package. Integrity does not establish authenticity, factual truth or legal admissibility."
+  ]
+}
